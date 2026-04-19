@@ -1,0 +1,122 @@
+/* ─────────────────────────────────────────
+   FLAPPY BIRD  ·  styles.css
+   Retro pixel-art theme
+───────────────────────────────────────── */
+
+/* Google Font – pixel feel */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Root variables ── */
+:root {
+  --sky-top:    #4ec0ca;
+  --sky-bottom: #a8e6cf;
+  --ground:     #ded895;
+  --pipe:       #73bf2e;
+  --pipe-dark:  #558a1e;
+  --accent:     #f7c948;
+  --red:        #e74c3c;
+  --white:      #fefefe;
+  --shadow:     rgba(0,0,0,.35);
+  --font:       'Press Start 2P', monospace;
+}
+
+/* ── Body – full-viewport sky gradient ── */
+body {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+  font-family: var(--font);
+  overflow: hidden;
+  /* subtle scanline overlay for retro feel */
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0,0,0,.03) 3px,
+      rgba(0,0,0,.03) 4px
+    ),
+    linear-gradient(160deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+}
+
+/* ── Wrapper ── */
+#game-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* crisp pixel rendering for canvas children */
+  image-rendering: pixelated;
+}
+
+/* ── HUD strip above canvas ── */
+#hud {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 6px 6px;
+  pointer-events: none;
+}
+
+#score-display {
+  font-size: clamp(14px, 4vw, 22px);
+  color: var(--white);
+  text-shadow: 3px 3px 0 var(--shadow), -1px -1px 0 rgba(0,0,0,.2);
+  letter-spacing: 2px;
+}
+
+#high-score-display {
+  font-size: clamp(8px, 2.5vw, 13px);
+  color: var(--accent);
+  text-shadow: 2px 2px 0 var(--shadow);
+  letter-spacing: 1px;
+}
+
+/* ── Canvas ── */
+#gameCanvas {
+  display: block;
+  border: 4px solid rgba(0,0,0,.25);
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,.2),
+    0 20px 60px rgba(0,0,0,.4);
+  cursor: pointer;
+  /* keep canvas pixels sharp */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ── Pause button ── */
+#pause-btn {
+  position: absolute;
+  top: 44px;
+  right: 10px;
+  background: rgba(0,0,0,.35);
+  border: 2px solid rgba(255,255,255,.3);
+  border-radius: 6px;
+  color: var(--white);
+  font-size: 16px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  display: none;           /* shown by JS when playing */
+  align-items: center;
+  justify-content: center;
+  transition: background .15s;
+  z-index: 10;
+}
+
+#pause-btn:hover  { background: rgba(0,0,0,.55); }
+#pause-btn.active { display: flex; }
+
+/* ── Responsive canvas sizing handled in JS,
+      but keep wrapper tidy on very small screens ── */
+@media (max-width: 420px) {
+  #hud { padding: 0 4px 4px; }
+}

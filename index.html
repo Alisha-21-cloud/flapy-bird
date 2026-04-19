@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Flappy Bird</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Outer wrapper centres everything ── -->
+  <div id="game-wrapper">
+
+    <!-- Score HUD (lives above canvas in DOM, drawn on canvas too) -->
+    <div id="hud">
+      <span id="score-display">0</span>
+      <span id="high-score-display">BEST: 0</span>
+    </div>
+
+    <!-- The canvas is the entire game surface -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Pause button (visible only while playing) -->
+    <button id="pause-btn" aria-label="Pause">⏸</button>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
